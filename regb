@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Nilai: Kelas REG B</title>
+    
+    <!-- LIBRARIES (Wajib Online) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Font Bulat & Friendly -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- WARNA PASTEL --- */
+        :root {
+            --pastel-green: #6ee7b7;  /* Emerald 300 */
+            --pastel-purple: #818cf8; /* Indigo 400 */
+            --pastel-orange: #fdba74; /* Orange 300 */
+        }
+
+        body { 
+            font-family: 'Quicksand', sans-serif; 
+            background-color: #f8fafc;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #334155;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, .heading-font { font-family: 'Outfit', sans-serif; }
+
+        /* --- ANIMASI --- */
+        @keyframes popUp {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        .animate-pop { opacity: 0; animation: popUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* --- KARTU KACA (GLASS CARD) --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .glass-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); }
+
+        /* --- CHART CONTAINER FIX --- */
+        .chart-container-fixed {
+            position: relative;
+            height: 300px; /* Tinggi Dikunci agar Muncul */
+            width: 100%;
+        }
+        .donut-container-fixed {
+            position: relative;
+            height: 150px;
+            width: 150px;
+            margin: 0 auto;
+        }
+
+        /* --- GARIS ALUR (TIMELINE) --- */
+        .flow-line {
+            position: absolute; left: 19px; top: 15px; bottom: 0; width: 3px; 
+            background: #f1f5f9; border-radius: 3px; z-index: 0;
+        }
+        .flow-item { position: relative; padding-left: 3.5rem; margin-bottom: 2rem; z-index: 10; }
+        .flow-icon {
+            position: absolute; left: 0; top: 0;
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: white; border: 4px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-size: 1rem;
+        }
+
+    </style>
+</head>
+<body class="pb-16">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100 animate-pop">
+        <div class="max-w-3xl mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-br from-indigo-400 to-purple-400 text-white w-10 h-10 rounded-2xl flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-700 text-lg leading-none heading-font">Audit Tugas</h1>
+                    <p class="text-[11px] text-slate-400 font-bold uppercase mt-1 tracking-wider">Inovasi Pendidikan • Kelas RegB</p>
+                </div>
+            </div>
+            <div class="hidden md:block">
+                <span class="text-xs font-bold bg-indigo-50 text-indigo-600 px-4 py-2 rounded-full border border-indigo-100">
+                    Dosen: Nur'ain S. Pakili, S.Kom., C.M.Pd
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- KONTEN UTAMA -->
+    <main class="max-w-3xl mx-auto px-4 pt-8 space-y-8">
+
+        <!-- HEADER -->
+        <header class="text-center animate-pop delay-1">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-3 heading-font">
+                Hasil Analisa <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-blue-500">Berpikir</span>
+            </h2>
+            <div class="inline-block bg-white px-4 py-1 rounded-full border border-slate-200 shadow-sm mb-3">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-widest">KELAS REGULER B</span>
+            </div>
+            <p class="text-slate-500 max-w-lg mx-auto font-medium text-sm leading-relaxed">
+                Hasil bedah logika "5 Whys & Peta Empati".
+                Nilai ini murni dari seberapa tajam kalian melihat masalah.
+                <span class="text-indigo-500 font-bold">Jangan baper,</span> jadikan bahan perbaikan untuk Tugas Selanjutnya! 💪 
+            </p>
+        </header>
+
+        <!-- KARTU GRAFIK GLOBAL -->
+        <section class="glass-card p-6 animate-pop delay-2 bg-white">
+            <div class="flex items-center gap-2 mb-4">
+                <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center">
+                    <i class="fa-solid fa-chart-simple"></i>
+                </div>
+                <h3 class="font-bold text-slate-600 uppercase tracking-wider text-xs">Peta Persaingan Kelas</h3>
+            </div>
+            <!-- Container Fixed Height agar Diagram Muncul -->
+            <div class="chart-container-fixed">
+                <canvas id="globalChart"></canvas>
+            </div>
+        </section>
+
+        <!-- ================= KELOMPOK 3 (JUARA - HIJAU MINT) ================= -->
+        <section class="glass-card overflow-hidden animate-pop delay-3 relative border-t-8 border-emerald-400">
+            <!-- Badge Juara -->
+            <div class="absolute top-4 right-4 bg-emerald-100 text-emerald-700 text-[10px] font-extrabold px-3 py-1 rounded-full shadow-sm">
+                JUARA KELAS 🏆
+            </div>
+
+            <div class="p-6 md:p-8">
+                <!-- Info Kelompok & Donut Chart -->
+                <div class="flex flex-col md:flex-row items-center gap-8 mb-8">
+                    <div class="donut-container-fixed">
+                        <canvas id="chartG3"></canvas>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span class="text-4xl text-emerald-500 heading-font font-bold">95</span>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">Grade A</span>
+                        </div>
+                    </div>
+                    <div class="text-center md:text-left flex-grow">
+                        <h3 class="text-2xl font-bold text-slate-800 heading-font">KELOMPOK 3</h3>
+                        <p class="text-sm font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-lg inline-block mt-1 mb-2">
+                            Topik: PJOK (Malas Bergerak)
+                        </p>
+                        <p class="text-xs text-slate-400 mt-1 font-medium">
+                            <i class="fa-solid fa-users mr-1"></i> Julyana, Hasna, Sri Ananda, Iren, Niken, Adrian, Haikal.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Alur Logika -->
+                <div class="relative mb-6">
+                    <div class="flow-line"></div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-icon text-emerald-500 bg-emerald-50"><i class="fa-solid fa-magnifying-glass"></i></div>
+                        <h4 class="text-xs font-bold text-slate-400 uppercase mb-1">Diagnosa Awal</h4>
+                        <p class="text-sm font-bold text-slate-700">
+                            Siswa Malas <i class="fa-solid fa-arrow-right text-slate-300 mx-1"></i> Fisik anak beda-beda <i class="fa-solid fa-arrow-right text-slate-300 mx-1"></i> Guru ngajarnya dipukul rata.
+                        </p>
+                    </div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-icon text-emerald-600 bg-emerald-100 shadow-emerald-200 shadow-md"><i class="fa-solid fa-check-double"></i></div>
+                        <h4 class="text-xs font-bold text-emerald-600 uppercase mb-1">Akar Masalah (Keren!)</h4>
+                        <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100">
+                            <p class="text-sm font-bold text-emerald-900 leading-snug">
+                                "Anak jadi lelah dan malas karena DIPAKSA mengikuti ritme olahraga yang sama, padahal fisik mereka beda."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Komentar Dosen -->
+                <div class="bg-gradient-to-r from-emerald-400 to-teal-400 p-6 rounded-2xl text-white shadow-lg relative overflow-hidden">
+                    <i class="fa-solid fa-quote-right absolute top-2 right-4 text-white opacity-10 text-5xl"></i>
+                    
+                    <p class="text-xs font-bold opacity-90 uppercase mb-2">Kata Ibu Dosen:</p>
+                    <p class="text-sm font-medium leading-relaxed italic mb-4 relative z-10">
+                        "zuzurly, ini analisis yang <strong>BRILIAN</strong>. Kalian tidak menyalahkan siswa yang 'malas', tapi berani mengkritik sistem. Kalian juga peka mendengar 'suara guru yang galak/otoriter'. Good Job, Lanjutkan"
+                    </p>
+                    
+                    <div class="bg-white/20 p-3 rounded-xl backdrop-blur-sm border border-white/30 flex gap-3 items-center">
+                        <div class="text-2xl">💡</div>
+                        <div>
+                            <p class="text-xs font-bold">Inovasi Mantap:</p>
+                            <p class="text-xs opacity-90">PJOK Pakai Level (Santai/Aktif/Tantangan). Solusi murah & memanusiakan siswa!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= KELOMPOK 2 (RUNNER UP - UNGU LAVENDER) ================= -->
+        <section class="glass-card overflow-hidden animate-pop delay-4 relative border-t-8 border-indigo-400">
+            <div class="p-6 md:p-8">
+                <!-- Info Kelompok -->
+                <div class="flex flex-col md:flex-row items-center gap-8 mb-8">
+                    <div class="donut-container-fixed">
+                        <canvas id="chartG2"></canvas>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span class="text-4xl text-indigo-500 heading-font font-bold">85</span>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">Grade A-</span>
+                        </div>
+                    </div>
+                    <div class="text-center md:text-left flex-grow">
+                        <h3 class="text-2xl font-bold text-slate-800 heading-font">KELOMPOK 2</h3>
+                        <p class="text-sm font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-lg inline-block mt-1 mb-2">
+                            Topik: PPKn (Materi Abstrak)
+                        </p>
+                        <p class="text-xs text-slate-400 mt-1 font-medium">
+                            <i class="fa-solid fa-users mr-1"></i> Elsa, Nur Hasan, Nurul Fadhila, Anindita, Ferlinda, Nurul Hikmah, Kartika.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Alur Logika -->
+                <div class="relative mb-6">
+                    <div class="flow-line"></div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-icon text-indigo-500 bg-indigo-50"><i class="fa-regular fa-eye"></i></div>
+                        <h4 class="text-xs font-bold text-slate-400 uppercase mb-1">Mata Kalian Jeli!</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full border border-indigo-100 font-bold">👀 Poster Presiden Usang</span>
+                            <span class="text-xs bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full border border-indigo-100 font-bold">⏰ Siswa Lihat Jam Terus</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-icon text-indigo-600 bg-indigo-100"><i class="fa-solid fa-bullseye"></i></div>
+                        <h4 class="text-xs font-bold text-indigo-500 uppercase mb-1">Akar Masalah</h4>
+                        <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-100">
+                            <p class="text-sm font-bold text-indigo-900 leading-snug">
+                                "PPKn cuma dianggap hafalan teori, tidak nyambung dengan kehidupan nyata siswa."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Komentar & Motivasi -->
+                <div class="bg-white border-l-4 border-indigo-400 p-5 rounded-r-2xl shadow-sm">
+                    <p class="text-xs font-bold text-indigo-500 uppercase mb-2">Kata Ibu Dosen:</p>
+                    <p class="text-sm text-slate-600 italic leading-relaxed mb-3">
+                        "Diagnosis kalian tajam! Temuan kalian soal <strong>'poster usang'</strong> itu detail kecil tapi penting banget. Itu bukti visual kalau kelasnya membosankan."
+                    </p>
+                    <div class="flex items-start gap-2 mt-3 pt-3 border-t border-slate-100">
+                        <i class="fa-solid fa-rocket text-indigo-400 mt-1"></i>
+                        <div>
+                            <p class="text-xs font-bold text-slate-700">Ayo Lebih Keren Lagi:</p>
+                            <p class="text-xs text-slate-500">Bikin solusi 'Studi Kasus' yang seru, jangan sampai gurunya balik ceramah lagi ya!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= KELOMPOK 1 (EVALUASI - ORANYE PEACH) ================= -->
+        <section class="glass-card overflow-hidden animate-pop delay-4 relative border-t-8 border-orange-400 bg-orange-50/30">
+            <div class="p-6 md:p-8">
+                <!-- Info Kelompok -->
+                <div class="flex flex-col md:flex-row items-center gap-8 mb-8">
+                    <div class="donut-container-fixed">
+                        <canvas id="chartG1"></canvas>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span class="text-4xl text-orange-500 heading-font font-bold">72</span>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">Grade B</span>
+                        </div>
+                    </div>
+                    <div class="text-center md:text-left flex-grow">
+                        <h3 class="text-2xl font-bold text-slate-800 heading-font">KELOMPOK 1</h3>
+                        <p class="text-sm font-bold text-orange-600 bg-orange-50 px-3 py-1 rounded-lg inline-block mt-1 mb-2">
+                            Topik: IPA (Siswa Ribut)
+                        </p>
+                        <p class="text-xs text-slate-400 mt-1 font-medium">
+                            <i class="fa-solid fa-users mr-1"></i> Nurulfadilah, Imelda, Vindi, Fauzia, Siti Nazwa, Siti Nadia, Asni.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Evaluasi Logika -->
+                <div class="relative mb-6">
+                    <div class="flow-line"></div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-icon text-red-500 bg-red-50 border-red-100"><i class="fa-solid fa-shuffle"></i></div>
+                        <h4 class="text-xs font-bold text-red-400 uppercase mb-1">Aduh, Logikanya Kebalik</h4>
+                        <p class="text-sm text-slate-600 font-medium">
+                            Kalian tulis: "Siswa Ribut <i class="fa-solid fa-arrow-right text-slate-300"></i> Guru Jelaskan Ulang".
+                        </p>
+                        <p class="text-xs text-slate-500 italic mt-2 bg-white p-2 rounded-lg border border-slate-100">
+                            <strong>Koreksi:</strong> Harusnya Guru jelaskan ulang <strong>KARENA</strong> siswa belum paham, bukan sebaliknya.
+                        </p>
+                    </div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-icon text-orange-500 bg-orange-100"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <h4 class="text-xs font-bold text-orange-500 uppercase mb-1">Solusi Kurang Pas</h4>
+                        <div class="bg-white p-3 rounded-2xl border-2 border-orange-200 border-dashed">
+                            <p class="text-sm font-bold text-slate-500">"Solusi cuma Ice Breaking."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Komentar Pedas tapi Membangun -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-orange-200 relative">
+                    <div class="absolute top-0 left-0 bottom-0 w-1 bg-orange-400 rounded-l-2xl"></div>
+                    
+                    <p class="text-xs font-bold text-orange-600 uppercase mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-heart-pulse"></i> Pesan Ibu Dosen:
+                    </p>
+                    <p class="text-sm text-slate-700 italic leading-relaxed mb-4">
+                        "Ibaratnya gini, jangan obati penyakit Kanker pakai Paracetamol. Masalah IPA yang susah dan bikin bosan tidak bisa sembuh cuma dengan <strong>Ice Breaking</strong> (hiburan sesaat). Itu cuma obat pusing, bukan obat penyakitnya."
+                    </p>
+                    
+                    <!-- MOTIVASI KHUSUS KELOMPOK 1 -->
+                    <div class="bg-gradient-to-r from-orange-50 to-orange-100 px-4 py-4 rounded-xl flex items-start gap-3 border border-orange-200">
+                        <div class="mt-1 text-orange-500 text-xl"><i class="fa-solid fa-fire"></i></div>
+                        <div>
+                            <p class="text-xs font-bold text-orange-800 uppercase mb-1">Semangat! Kalian Bisa Lebih Baik</p>
+                            <p class="text-sm text-slate-700 leading-snug">
+                                "Tapi Ibu percaya kalian punya potensi. <strong>IPA itu aslinya seru lho!</strong> Coba cari ide praktikum pakai bahan dapur (cuka, soda kue, minyak). Kalau kalian bisa bikin siswa takjub lihat eksperimen, mereka bakal diam dan memperhatikan sendiri. Revisi ya, pasti nilai naik!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-10 opacity-70 animate-pop delay-4">
+        <p class="text-xs font-bold text-slate-400 tracking-widest uppercase">Universitas Pohuwato &copy; 2025</p>
+        <p class="text-[10px] text-slate-300 mt-1">Dibuat khusus untuk Ibu Nur'ain S. Pakili</p>
+    </footer>
+
+    <!-- JAVASCRIPT: LOGIC CHART.JS (Otomatis Jalan) -->
+    <script>
+        // Setingan Font Global
+        Chart.defaults.font.family = "'Quicksand', sans-serif";
+        Chart.defaults.color = '#94a3b8';
+
+        // Warna Pastel Fresh
+        const colors = {
+            green: '#6ee7b7', // Emerald 300
+            blue: '#818cf8',  // Indigo 400
+            orange: '#fdba74' // Orange 300
+        };
+
+        // 1. GRAFIK BATANG GLOBAL
+        const ctxGlobal = document.getElementById('globalChart').getContext('2d');
+        new Chart(ctxGlobal, {
+            type: 'bar',
+            data: {
+                labels: ['Logika', 'Empati', 'Inovasi'],
+                datasets: [
+                    { label: 'Kelompok 3', data: [95, 95, 95], backgroundColor: colors.green, borderRadius: 8, barPercentage: 0.6 },
+                    { label: 'Kelompok 2', data: [85, 90, 80], backgroundColor: colors.blue, borderRadius: 8, barPercentage: 0.6 },
+                    { label: 'Kelompok 1', data: [65, 70, 80], backgroundColor: colors.orange, borderRadius: 8, barPercentage: 0.6 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false, // PENTING AGAR TIDAK MENCIUT
+                scales: { 
+                    y: { beginAtZero: true, max: 100, grid: { borderDash: [5, 5], color: '#f1f5f9' }, ticks: { font: {size: 10} } }, 
+                    x: { grid: { display: false } } 
+                },
+                plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, padding: 20, font: {size: 11} } } },
+                animation: { duration: 1500, easing: 'easeOutQuart' }
+            }
+        });
+
+        // 2. FUNGSI BIKIN DONUT CHART
+        function createDonut(id, score, color) {
+            new Chart(document.getElementById(id), {
+                type: 'doughnut',
+                data: {
+                    datasets: [{
+                        data: [score, 100-score],
+                        backgroundColor: [color, '#f1f5f9'],
+                        borderWidth: 0,
+                        hoverOffset: 5
+                    }]
+                },
+                options: { 
+                    cutout: '80%', 
+                    responsive: true, 
+                    maintainAspectRatio: false, // PENTING
+                    plugins: { tooltip: {enabled: false} },
+                    animation: { animateScale: true, animateRotate: true, duration: 2000 }
+                }
+            });
+        }
+
+        // Jalankan Fungsi
+        createDonut('chartG3', 95, colors.green);
+        createDonut('chartG2', 85, colors.blue);
+        createDonut('chartG1', 72, colors.orange);
+    </script>
+</body>
+</html>
